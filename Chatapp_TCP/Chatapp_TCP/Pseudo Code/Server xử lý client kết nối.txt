@@ -1,0 +1,23 @@
+BEGIN
+    LISTEN FOR incoming connection
+
+    ACCEPT client
+
+    RECEIVE authentication_data
+
+    IF key IS NOT correct THEN
+        DISCONNECT client
+        RETURN
+    ENDIF
+
+    ADD client TO client_list
+    BROADCAST "Client đã kết nối" TO other clients
+
+    WHILE client connected
+        RECEIVE message
+        HANDLE message (text / image / file / private)
+    ENDWHILE
+
+    REMOVE client FROM client_list
+    BROADCAST "Client đã rời" TO other clients
+END

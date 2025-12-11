@@ -1,0 +1,9 @@
+BEGIN
+    RECEIVE message FROM sender
+
+    FOR EACH client IN client_list EXCEPT sender
+        SEND message TO client
+    END FOR
+
+    DISPLAY message ON server UI
+END

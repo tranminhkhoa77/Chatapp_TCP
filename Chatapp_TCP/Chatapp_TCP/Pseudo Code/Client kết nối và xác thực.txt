@@ -1,0 +1,17 @@
+BEGIN
+    INPUT server_address, port, username, key
+
+    CONNECT TO server_address:port
+
+    SEND JSON { "username": username, "key": key } TO server
+
+    WAIT FOR server_response
+
+    IF server_response == "authorized" THEN
+        DISPLAY "Kết nối thành công"
+        START receiving messages
+    ELSE
+        DISPLAY "Kết nối thất bại"
+        CLOSE connection
+    ENDIF
+END

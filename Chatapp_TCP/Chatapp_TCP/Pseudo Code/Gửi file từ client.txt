@@ -1,0 +1,13 @@
+BEGIN
+    SELECT file_path
+
+    READ file_content INTO byte_array
+
+    CONVERT byte_array TO base64_string
+
+    FORMAT packet = "[FILE]|username|file_name|base64_string"
+
+    SEND packet TO server
+
+    DISPLAY file locally
+END
